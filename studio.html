@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استوديو المحتوى المصغّر — منصة T2 الأكاديمية</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* تنسيقات معزولة للاستوديو ببادئة st- وقابلة للتوسع بتبويبات مستقبلية */
+    .st-wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+    .st-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--t2-border-subtle);
+    }
+    .st-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .st-tab {
+      border: 1px solid var(--t2-border-subtle); background: var(--t2-surface);
+      color: var(--t2-text-muted); padding: 8px 14px; border-radius: 8px;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .st-tab.is-active { background: var(--t2-primary); border-color: var(--t2-primary); color: #fff; }
+    .st-panel {
+      display: none; background: var(--t2-surface); border: 1px solid var(--t2-border-subtle);
+      border-radius: var(--t2-radius); padding: 18px;
+    }
+    .st-panel.is-active { display: block; }
+    .st-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .st-card {
+      background: var(--t2-surface-2); border: 1px solid var(--t2-border-subtle);
+      border-radius: 10px; padding: 12px; margin-bottom: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .st-json-out {
+      direction: ltr; text-align: left; font-family: var(--t2-mono);
+      font-size: 12.5px; min-height: 260px; width: 100%;
+      background: var(--t2-code-bg); color: #e5e7eb;
+      border: 1px solid var(--t2-border); border-radius: 10px; padding: 12px;
+    }
+    .st-status-ok { color: var(--t2-ok); font-weight: 800; font-size: 13px; }
+    .st-status-err { color: var(--t2-err); font-weight: 800; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="t2-accent-line" aria-hidden="true"></div>
+
+  <div class="st-wrap">
+    <header class="st-head">
+      <div>
+        <span class="t2-pill amber" style="margin-bottom:4px;">أداة المدير المحلي • قابلة للتوسع</span>
+        <h1 style="font-size:20px; font-weight:900;">استوديو المحتوى المصغّر (Visual JSON Builder)</h1>
+        <p class="t2-muted">أنشئ أو عدّل ملفات المحاضرات JSON بدون لمس الأقواس يدوياً مع فحص فوري للأخطاء.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <label class="t2-btn" style="cursor:pointer;">
+          📂 استيراد JSON للتعديل
+          <input type="file" id="st-import-file" accept=".json" style="display:none;" />
+        </label>
+        <a class="t2-btn primary" href="index.html">العودة للمنصة ←</a>
+      </div>
+    </header>
+
+    <!-- شريط التبويبات المعياري: يمكنك إضافة تبويبات مستقبلية هنا بسهولة -->
+    <nav class="st-tabs" id="st-tabs" aria-label="تبويبات الاستوديو">
+      <button class="st-tab is-active" data-st-tab="meta">1. بيانات المحاضرة</button>
+      <button class="st-tab" data-st-tab="blocks">2. الفقرات (★ / ⚡ / ✕)</button>
+      <button class="st-tab" data-st-tab="glossary">3. المصطلحات والبطاقات</button>
+      <button class="st-tab" data-st-tab="quiz">4. بنك الأسئلة</button>
+      <button class="st-tab" data-st-tab="export">5. الفحص والتنزيل</button>
+    </nav>
+
+    <!-- 1. بيانات المحاضرة -->
+    <section class="st-panel is-active" id="st-panel-meta">
+      <div class="st-grid">
+        <div class="t2-field">
+          <label for="st-id">معرّف المحاضرة الدائم (Evergreen ID)</label>
+          <input id="st-id" type="text" value="y1s2-cpp-l02" />
+        </div>
+        <div class="t2-field">
+          <label for="st-course-id">معرّف المقرر (Course ID)</label>
+          <input id="st-course-id" type="text" value="y1s2-cpp" />
+        </div>
+        <div class="t2-field">
+          <label for="st-status">حالة النشر</label>
+          <select id="st-status">
+            <option value="published">منشورة للطلاب (published)</option>
+            <option value="draft">مسودة سرية (draft)</option>
+          </select>
+        </div>
+      </div>
+      <div class="t2-field" style="margin-bottom:10px;">
+        <label for="st-title">عنوان المحاضرة</label>
+        <input id="st-title" type="text" value="المحاضرة 2: المصفوفات والسلاسل النصية" />
+      </div>
+      <div class="st-grid">
+        <div class="t2-field">
+          <label for="st-doctor">اسم الدكتور</label>
+          <input id="st-doctor" type="text" value="د. المادة" />
+        </div>
+        <div class="t2-field">
+          <label for="st-cohort">وسم الدفعة والتخصص</label>
+          <input id="st-cohort" type="text" value="تقنية المعلومات — المستوى الأول (جامعة الجيل الجديد)" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. فقرات المحاضرة -->
+    <section class="st-panel" id="st-panel-blocks">
+      <div class="st-card">
+        <div class="st-grid">
+          <div class="t2-field">
+            <label for="st-b-type">نوع الفقرة</label>
+            <select id="st-b-type">
+              <option value="star">★ مهم للاختبار</option>
+              <option value="example">⚡ مثال تطبيقي</option>
+              <option value="excluded">✕ محذوف</option>
+            </select>
+          </div>
+          <div class="t2-field">
+            <label for="st-b-doc">وسم من كلام الدكتور</label>
+            <select id="st-b-doc">
+              <option value="true">نعم — من كلام الدكتور</option>
+              <option value="false">لا</option>
+            </select>
+          </div>
+        </div>
+        <div class="t2-field">
+          <label for="st-b-text">نص الفقرة</label>
+          <textarea class="t2-textarea" id="st-b-text" placeholder="اكتب ملخص النقطة هنا..."></textarea>
+        </div>
+        <div class="t2-field">
+          <label for="st-b-code">كود برمجي اختياري (LTR)</label>
+          <textarea class="t2-textarea" id="st-b-code" style="direction:ltr; text-align:left;" placeholder="اختياري: اكتب مثال كود هنا..."></textarea>
+        </div>
+        <button class="t2-btn primary" id="st-add-block">+ إضافة الفقرة</button>
+      </div>
+      <div id="st-blocks-list"></div>
+    </section>
+
+    <!-- 3. المصطلحات والبطاقات -->
+    <section class="st-panel" id="st-panel-glossary">
+      <div class="st-grid">
+        <div class="st-card">
+          <strong>📖 إضافة مصطلح للقاموس الفوري</strong>
+          <div class="t2-field"><label for="st-g-term">المصطلح</label><input id="st-g-term" type="text" placeholder="مثال: المصفوفة" /></div>
+          <div class="t2-field"><label for="st-g-def">التعريف المختصر</label><input id="st-g-def" type="text" placeholder="شرح سريع يظهر باللمس..." /></div>
+          <button class="t2-btn primary" id="st-add-gloss">+ إضافة مصطلح</button>
+          <div id="st-gloss-list"></div>
+        </div>
+        <div class="st-card">
+          <strong>🗂️ إضافة بطاقة مذاكرة (Flip Card)</strong>
+          <div class="t2-field"><label for="st-fc-front">الوجه الأمامي</label><input id="st-fc-front" type="text" placeholder="المصطلح أو السؤال..." /></div>
+          <div class="t2-field"><label for="st-fc-back">الوجه الخلفي</label><input id="st-fc-back" type="text" placeholder="الإجابة المختصرة..." /></div>
+          <button class="t2-btn amber" id="st-add-fc">+ إضافة بطاقة</button>
+          <div id="st-fc-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. بنك الأسئلة -->
+    <section class="st-panel" id="st-panel-quiz">
+      <div class="st-card">
+        <div class="t2-field"><label for="st-q-text">نص السؤال</label><input id="st-q-text" type="text" placeholder="اكتب السؤال هنا..." /></div>
+        <div class="st-grid">
+          <div class="t2-field"><label for="st-q-o0">الخيار 1</label><input id="st-q-o0" type="text" /></div>
+          <div class="t2-field"><label for="st-q-o1">الخيار 2</label><input id="st-q-o1" type="text" /></div>
+          <div class="t2-field"><label for="st-q-o2">الخيار 3</label><input id="st-q-o2" type="text" /></div>
+          <div class="t2-field"><label for="st-q-o3">الخيار 4</label><input id="st-q-o3" type="text" /></div>
+        </div>
+        <div class="st-grid">
+          <div class="t2-field">
+            <label for="st-q-ans">رقم الإجابة الصحيحة</label>
+            <select id="st-q-ans">
+              <option value="0">الخيار 1</option>
+              <option value="1">الخيار 2</option>
+              <option value="2">الخيار 3</option>
+              <option value="3">الخيار 4</option>
+            </select>
+          </div>
+          <div class="t2-field"><label for="st-q-exp">توضيح الإجابة</label><input id="st-q-exp" type="text" placeholder="لماذا هذه الإجابة صحيحة؟" /></div>
+        </div>
+        <button class="t2-btn primary" id="st-add-q">+ إضافة السؤال</button>
+      </div>
+      <div id="st-q-list"></div>
+    </section>
+
+    <!-- 5. الفحص والتنزيل -->
+    <section class="st-panel" id="st-panel-export">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <span id="st-check-status" class="st-status-ok">✓ جاهز للفحص والتوليد</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="t2-btn" id="st-copy-json">📋 نسخ JSON</button>
+          <button class="t2-btn primary" id="st-download-json">⬇ تنزيل ملف المحاضرة</button>
+        </div>
+      </div>
+      <textarea class="st-json-out" id="st-json-preview" readonly></textarea>
+    </section>
+  </div>
+
+  <div class="t2-toast" id="t2-toast"></div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const data = { blocks: [], glossary: {}, flashcards: [], questions: [] };
+      const $ = (id) => document.getElementById(id);
+
+      function toast(m) {
+        const el = $("t2-toast");
+        el.textContent = m;
+        el.classList.add("is-show");
+        clearTimeout(window.__stT);
+        window.__stT = setTimeout(() => el.classList.remove("is-show"), 2300);
+      }
+
+      function buildJsonObject() {
+        const lecId = $("st-id").value.trim() || "y1s2-lec-01";
+        return {
+          id: lecId,
+          courseId: $("st-course-id").value.trim() || "y1s2-course",
+          title: $("st-title").value.trim() || "محاضرة بدون عنوان",
+          doctor: $("st-doctor").value.trim() || "د. المادة",
+          cohort: $("st-cohort").value.trim() || "",
+          status: $("st-status").value,
+          blocks: data.blocks.map((b, i) => ({
+            id: lecId + "-b" + String(i + 1).padStart(2, "0"),
+            type: b.type,
+            fromDoctor: b.fromDoctor,
+            text: b.text,
+            ...(b.code ? { code: b.code } : {})
+          })),
+          glossary: data.glossary,
+          flashcards: data.flashcards,
+          questions: data.questions.map((q, i) => ({
+            id: lecId + "-q" + String(i + 1).padStart(2, "0"),
+            q: q.q,
+            options: q.options,
+            answer: q.answer,
+            explain: q.explain
+          }))
+        };
+      }
+
+      function renderPreview() {
+        const obj = buildJsonObject();
+        const jsonStr = JSON.stringify(obj, null, 2);
+        $("st-json-preview").value = jsonStr;
+        const st = $("st-check-status");
+        if (!obj.id || !obj.title) {
+          st.className = "st-status-err";
+          st.textContent = "✕ يرجى إدخال معرّف المحاضرة والعنوان.";
+        } else {
+          st.className = "st-status-ok";
+          st.textContent = "✓ ملف JSON سليم (" + obj.blocks.length + " فقرة • " + obj.questions.length + " سؤال • " + obj.flashcards.length + " بطاقة)";
+        }
+      }
+
+      function renderLists() {
+        $("st-blocks-list").innerHTML = data.blocks.map((b, i) =>
+          '<div class="t2-saved-item"><span>[' + b.type + "] " + b.text + '</span><button class="t2-icon-btn" data-rb="' + i + '">حذف</button></div>'
+        ).join("");
+        $("st-blocks-list").querySelectorAll("[data-rb]").forEach((btn) => btn.addEventListener("click", () => {
+          data.blocks.splice(Number(btn.dataset.rb), 1); renderLists();
+        }));
+
+        $("st-gloss-list").innerHTML = Object.keys(data.glossary).map((k) =>
+          '<div class="t2-saved-item"><span><strong>' + k + ":</strong> " + data.glossary[k] + '</span><button class="t2-icon-btn" data-rg="' + k + '">حذف</button></div>'
+        ).join("");
+        $("st-gloss-list").querySelectorAll("[data-rg]").forEach((btn) => btn.addEventListener("click", () => {
+          delete data.glossary[btn.dataset.rg]; renderLists();
+        }));
+
+        $("st-fc-list").innerHTML = data.flashcards.map((c, i) =>
+          '<div class="t2-saved-item"><span>' + c.front + " — " + c.back + '</span><button class="t2-icon-btn" data-rf="' + i + '">حذف</button></div>'
+        ).join("");
+        $("st-fc-list").querySelectorAll("[data-rf]").forEach((btn) => btn.addEventListener("click", () => {
+          data.flashcards.splice(Number(btn.dataset.rf), 1); renderLists();
+        }));
+
+        $("st-q-list").innerHTML = data.questions.map((q, i) =>
+          '<div class="t2-saved-item"><span>س' + (i + 1) + ": " + q.q + '</span><button class="t2-icon-btn" data-rq="' + i + '">حذف</button></div>'
+        ).join("");
+        $("st-q-list").querySelectorAll("[data-rq]").forEach((btn) => btn.addEventListener("click", () => {
+          data.questions.splice(Number(btn.dataset.rq), 1); renderLists();
+        }));
+
+        renderPreview();
+      }
+
+      document.querySelectorAll("[data-st-tab]").forEach((btn) => btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-st-tab]").forEach((x) => x.classList.remove("is-active"));
+        document.querySelectorAll(".st-panel").forEach((p) => p.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        $("st-panel-" + btn.dataset.stTab).classList.add("is-active");
+        renderPreview();
+      }));
+
+      $("st-add-block").addEventListener("click", () => {
+        const text = $("st-b-text").value.trim();
+        if (!text) return;
+        data.blocks.push({
+          type: $("st-b-type").value,
+          fromDoctor: $("st-b-doc").value === "true",
+          text: text,
+          code: $("st-b-code").value.trim()
+        });
+        $("st-b-text").value = "";
+        $("st-b-code").value = "";
+        renderLists();
+        toast("تمت إضافة الفقرة");
+      });
+
+      $("st-add-gloss").addEventListener("click", () => {
+        const term = $("st-g-term").value.trim();
+        const def = $("st-g-def").value.trim();
+        if (!term || !def) return;
+        data.glossary[term] = def;
+        $("st-g-term").value = "";
+        $("st-g-def").value = "";
+        renderLists();
+        toast("تمت إضافة المصطلح");
+      });
+
+      $("st-add-fc").addEventListener("click", () => {
+        const front = $("st-fc-front").value.trim();
+        const back = $("st-fc-back").value.trim();
+        if (!front || !back) return;
+        data.flashcards.push({ front: front, back: back });
+        $("st-fc-front").value = "";
+        $("st-fc-back").value = "";
+        renderLists();
+        toast("تمت إضافة البطاقة");
+      });
+
+      $("st-add-q").addEventListener("click", () => {
+        const q = $("st-q-text").value.trim();
+        const opts = [$("st-q-o0").value.trim(), $("st-q-o1").value.trim(), $("st-q-o2").value.trim(), $("st-q-o3").value.trim()].filter(Boolean);
+        if (!q || opts.length < 2) { toast("أدخل السؤال وخيارين على الأقل"); return; }
+        const ans = Math.min(Number($("st-q-ans").value), opts.length - 1);
+        data.questions.push({ q: q, options: opts, answer: ans, explain: $("st-q-exp").value.trim() });
+        ["st-q-text", "st-q-o0", "st-q-o1", "st-q-o2", "st-q-o3", "st-q-exp"].forEach((id) => { $(id).value = ""; });
+        renderLists();
+        toast("تمت إضافة السؤال");
+      });
+
+      $("st-copy-json").addEventListener("click", () => {
+        renderPreview();
+        const txt = $("st-json-preview").value;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast("تم نسخ كود JSON"));
+      });
+
+      $("st-download-json").addEventListener("click", () => {
+        renderPreview();
+        const obj = buildJsonObject();
+        const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = (obj.id || "lecture") + ".json";
+        a.click();
+        toast("تم تنزيل ملف " + a.download);
+      });
+
+      $("st-import-file").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            $("st-id").value = parsed.id || "";
+            $("st-course-id").value = parsed.courseId || "";
+            $("st-title").value = parsed.title || "";
+            $("st-doctor").value = parsed.doctor || "";
+            $("st-cohort").value = parsed.cohort || "";
+            $("st-status").value = parsed.status || "published";
+            data.blocks = Array.isArray(parsed.blocks) ? parsed.blocks : [];
+            data.glossary = parsed.glossary || {};
+            data.flashcards = Array.isArray(parsed.flashcards) ? parsed.flashcards : [];
+            data.questions = Array.isArray(parsed.questions) ? parsed.questions : [];
+            renderLists();
+            toast("تم استيراد المحاضرة للتعديل");
+          } catch (err) {
+            toast("ملف JSON غير صالح");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderLists();
+    })();
+  </script>
+</body>
+</html>

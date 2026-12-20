@@ -1,0 +1,63 @@
+{
+  "major": "تقنية المعلومات",
+  "university": "جامعة الجيل الجديد",
+  "termId": "y1-s2",
+  "termLabel": "المستوى الأول — الترم الثاني",
+  "courses": [
+    {
+      "id": "y1s2-cpp",
+      "title": "البرمجة ++C",
+      "status": "published",
+      "driveResources": [
+        { "label": "مجلد المراجع (Drive)", "url": "https://drive.google.com" }
+      ],
+      "lectures": [
+        {
+          "id": "y1s2-cpp-l01",
+          "shortTitle": "محاضرة 1: الدوال والمؤشرات",
+          "title": "المحاضرة 1: الدوال والتمرير بالمرجع والمؤشرات",
+          "file": "data/y1-s2/sample-lecture.json"
+        }
+      ]
+    },
+    {
+      "id": "y1s2-logic",
+      "title": "المنطق الرقمي",
+      "status": "published",
+      "driveResources": [
+        { "label": "شرائح المادة (Drive)", "url": "https://drive.google.com" }
+      ],
+      "lectures": [
+        {
+          "id": "y1s2-logic-l01",
+          "shortTitle": "محاضرة 1: البوابات المنطقية",
+          "title": "المحاضرة 1: البوابات المنطقية وجداول الحقيقة",
+          "file": "data/y1-s2/logic-l01.json"
+        }
+      ]
+    },
+    {
+      "id": "y1s2-culture",
+      "title": "الثقافة الإسلامية",
+      "status": "published",
+      "driveResources": [
+        { "label": "مجلد الثقافة (Drive)", "url": "https://drive.google.com" }
+      ],
+      "lectures": [
+        {
+          "id": "y1s2-culture-l01",
+          "shortTitle": "محاضرة 1: المدخل للثقافة",
+          "title": "المحاضرة 1: مفهوم الثقافة الإسلامية والحضارة",
+          "file": "data/y1-s2/culture-l01.json"
+        }
+      ]
+    },
+    {
+      "id": "y1s2-stat",
+      "title": "الإحصاء والاحتمالات (قريباً)",
+      "status": "draft",
+      "driveResources": [],
+      "lectures": []
+    }
+  ]
+}

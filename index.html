@@ -1,1 +1,299 @@
-﻿T2 Platform Ready
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0e14" />
+  <meta name="description" content="منصة T2 الأكاديمية — منظومة مذاكرة واختبارات تفاعلية أوفلاين لطلاب تقنية المعلومات بجامعة الجيل الجديد" />
+  <title>منصة T2 الأكاديمية — تقنية المعلومات</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="t2-accent-line" aria-hidden="true"></div>
+
+  <div class="t2-shell">
+    <!-- الشريط الجانبي للّابتوب -->
+    <aside class="t2-sidebar" aria-label="الشريط الجانبي">
+      <div class="t2-brand">
+        <div class="t2-logo" id="t2-logo">T2</div>
+        <div class="t2-brand-meta">
+          <div class="t2-brand-name" id="t2-brand-name">منصة T2 الأكاديمية</div>
+          <div class="t2-brand-sub" id="t2-brand-sub">تقنية المعلومات — جامعة الجيل الجديد</div>
+          <span class="t2-status-dot" id="t2-net-status">جاهز أوفلاين</span>
+        </div>
+      </div>
+
+      <nav class="t2-nav" aria-label="التنقل الرئيسي">
+        <button class="t2-nav-btn is-active" data-t2-tab="portal"><span>📚 فهرس المقررات</span></button>
+        <button class="t2-nav-btn" data-t2-tab="lecture"><span>📝 ورقة المحاضرة</span></button>
+        <button class="t2-nav-btn" data-t2-tab="quiz"><span>⚡ الاختبار التفاعلي</span></button>
+        <button class="t2-nav-btn" data-t2-tab="cards"><span>🗂️ بطاقات المذاكرة</span></button>
+        <button class="t2-nav-btn" data-t2-tab="saved">
+          <span>🔖 محفوظاتي</span>
+          <span class="t2-count-badge" id="t2-saved-count">0</span>
+        </button>
+      </nav>
+
+      <div class="t2-side-footer">
+        <button class="t2-btn" id="t2-install-side" style="display:none;">📲 تثبيت التطبيق (PWA)</button>
+        <button class="t2-btn" id="t2-open-settings-side">⚙️ القراءة والإعدادات</button>
+        <a class="t2-btn primary" id="t2-wa-side" href="#" target="_blank" rel="noopener">💬 تواصل واتساب</a>
+      </div>
+    </aside>
+
+    <!-- المنطقة الرئيسية -->
+    <div class="t2-main">
+      <!-- الشريط العلوي النظيف للجوال واللابتوب -->
+      <header class="t2-topbar">
+        <div class="t2-crumb-wrap">
+          <div class="t2-crumb" id="t2-crumb">
+            <span id="t2-crumb-term">الترم الثاني</span> › <strong id="t2-active-course">اختر مقرراً</strong>
+          </div>
+          <span class="t2-pill amber" id="t2-draft-indicator" style="display:none;">وضع المسودة السري</span>
+          <button class="t2-icon-btn" id="t2-exit-draft" style="display:none;">خروج من المسودة</button>
+        </div>
+
+        <div class="t2-top-actions">
+          <button class="t2-icon-btn" id="t2-cycle-theme" title="تبديل وضع الرؤية">🌙 داكن</button>
+          <button class="t2-icon-btn" id="t2-open-settings-top" title="إعدادات القراءة والمنصة">⚙️ إعدادات</button>
+        </div>
+      </header>
+
+      <!-- شريط الإعلان السريع (يُدار من config.js) -->
+      <div class="t2-ann-bar" id="t2-ann-bar" style="display:none;">
+        <div class="t2-ann-body">
+          <span>📢</span>
+          <span id="t2-ann-text"></span>
+          <a id="t2-ann-link" class="t2-ann-link" href="#" target="_blank" rel="noopener" style="display:none;"></a>
+        </div>
+        <button class="t2-icon-btn" id="t2-ann-close" aria-label="إغلاق الإعلان">✕</button>
+      </div>
+
+      <!-- إشعار التحديث الذكي -->
+      <div class="t2-update-bar" id="t2-update-bar" style="display:none;">
+        <span>يتوفر تحديث جديد للمنصة والمحاضرات.</span>
+        <button class="t2-btn amber" id="t2-reload-btn">تحديث الآن</button>
+      </div>
+
+      <main class="t2-content">
+        <!-- 1. بوابة وفهرس المقررات -->
+        <section class="t2-view is-active" id="t2-view-portal">
+          <!-- شريط التحفيز الخفيف (عدّاد الاستمرارية المحلي + الأسئلة المتقنة) -->
+          <div class="t2-streak-bar" id="t2-streak-bar">
+            <span class="t2-pill amber" id="t2-streak-pill">🔥 سلسلة المذاكرة: 1 يوم</span>
+            <span class="t2-pill violet" id="t2-mastered-pill">✅ أسئلة مُتقَنة: 0</span>
+          </div>
+
+          <div class="t2-resume" id="t2-resume-card" style="display:none;">
+            <div>
+              <div class="t2-resume-title" id="t2-resume-title">استكمل من حيث توقفت</div>
+              <div class="t2-resume-sub" id="t2-resume-sub">آخر نشاط محفوظ محلياً على جهازك</div>
+            </div>
+            <button class="t2-btn primary" id="t2-resume-btn">متابعة الآن ←</button>
+          </div>
+
+          <div class="t2-portal-head">
+            <input class="t2-search" id="t2-search" type="search" placeholder="ابحث فوراً في المقررات أو المحاضرات أو المصطلحات بدون إنترنت..." />
+          </div>
+
+          <div class="t2-search-results" id="t2-search-results" style="display:none;"></div>
+          <div class="t2-course-list" id="t2-course-list">
+            <div class="t2-skel"></div>
+            <div class="t2-skel"></div>
+            <div class="t2-skel"></div>
+          </div>
+        </section>
+
+        <!-- 2. ورقة المحاضرة -->
+        <section class="t2-view" id="t2-view-lecture">
+          <div class="t2-course-strip">
+            <div class="t2-lecture-pills" id="t2-lecture-pills"></div>
+            <div class="t2-drive-links" id="t2-drive-links"></div>
+          </div>
+
+          <div class="t2-filters" role="group" aria-label="تصفية فقرات المحاضرة">
+            <button class="t2-filter-btn is-active" data-t2-filter="all">الكل</button>
+            <button class="t2-filter-btn" data-t2-filter="star">★ المهم فقط</button>
+            <button class="t2-filter-btn" data-t2-filter="example">⚡ الأمثلة</button>
+            <button class="t2-filter-btn" data-t2-filter="doctor">من كلام الدكتور</button>
+            <button class="t2-filter-btn" data-t2-filter="excluded">✕ المحذوف</button>
+          </div>
+
+          <div class="t2-sheet">
+            <div class="t2-sheet-head">
+              <div>
+                <h1 class="t2-sheet-title" id="t2-lec-title">—</h1>
+                <div class="t2-muted" id="t2-lec-meta">—</div>
+              </div>
+              <div class="t2-head-actions">
+                <button class="t2-icon-btn" id="t2-start-quiz-from-lec">⚡ اختبر نفسك</button>
+                <button class="t2-icon-btn" id="t2-share-lec">🔗 نسخ الرابط</button>
+                <button class="t2-icon-btn" id="t2-rep-lec">🚩 بلّغ عن خطأ</button>
+              </div>
+            </div>
+            <div id="t2-lec-blocks"></div>
+          </div>
+        </section>
+
+        <!-- 3. الاختبار التفاعلي (سؤال واحد في كل شاشة + حفظ تلقائي وخيار المتابعة/البداية) -->
+        <section class="t2-view" id="t2-view-quiz">
+          <div class="t2-quiz-box">
+            <!-- شريط الاختيار عند وجود محاولة محفوظة: متابعة من حيث توقف أو البدء من البداية -->
+            <div class="t2-quiz-resume" id="t2-quiz-resume-bar" style="display:none;">
+              <span id="t2-quiz-resume-text">لديك محاولة محفوظة في هذا الاختبار.</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="t2-btn primary" id="t2-q-resume-btn">متابعة من حيث توقفت</button>
+                <button class="t2-btn" id="t2-q-fresh-btn">البدء من البداية</button>
+              </div>
+            </div>
+
+            <div class="t2-quiz-top">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="t2-pill violet" id="t2-q-num">سؤال 1 من 1</span>
+                <span class="t2-pill amber" id="t2-q-score">النتيجة: 0</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="t2-icon-btn" id="t2-q-reset-btn" title="إعادة الاختبار من السؤال الأول">🔄 من البداية</button>
+                <button class="t2-icon-btn" id="t2-q-shuffle" title="خلط الأسئلة والخيارات">🔀 عشوائي</button>
+                <button class="t2-icon-btn" id="t2-q-bookmark">🔖 حفظ الصعب</button>
+                <button class="t2-icon-btn" id="t2-share-q">🔗 رابط السؤال</button>
+                <button class="t2-icon-btn" id="t2-rep-q">🚩 بلّغ عن خطأ</button>
+              </div>
+            </div>
+
+            <div class="t2-progress" style="max-width:100%; margin-top:12px;">
+              <span id="t2-q-bar" style="width:0%;"></span>
+            </div>
+
+            <div id="t2-q-body">
+              <h2 class="t2-q-title" id="t2-q-text"></h2>
+              <div id="t2-q-opts"></div>
+              <div class="t2-explain" id="t2-q-exp" style="display:none;"></div>
+            </div>
+
+            <div id="t2-q-summary" class="t2-summary" style="display:none;"></div>
+
+            <div class="t2-quiz-nav">
+              <button class="t2-btn" id="t2-q-prev">السابق</button>
+              <button class="t2-btn primary" id="t2-q-next">السؤال التالي</button>
+            </div>
+            <div class="t2-kbd-hint">اختصارات اللابتوب: الأرقام 1-4 للإجابة • السهم الأيمن/الأيسر للتنقل</div>
+          </div>
+        </section>
+
+        <!-- 4. بطاقات المذاكرة السريعة -->
+        <section class="t2-view" id="t2-view-cards">
+          <div class="t2-flash" id="t2-flash-box" role="button" tabindex="0">
+            <span class="t2-pill violet" id="t2-fc-side">المصطلح — اضغط للقلب</span>
+            <h2 id="t2-fc-text" style="font-size:20px;"></h2>
+            <span class="t2-muted" id="t2-fc-idx">0 / 0</span>
+          </div>
+          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+            <button class="t2-btn" id="t2-fc-prev">السابق</button>
+            <button class="t2-btn amber" id="t2-fc-flip">اقلب البطاقة</button>
+            <button class="t2-btn" id="t2-fc-next">التالي</button>
+          </div>
+          <div class="t2-kbd-hint">اختصار اللابتوب: اضغط المسافة (Space) لقلب البطاقة</div>
+        </section>
+
+        <!-- 5. محفوظاتي وملاحظاتي -->
+        <section class="t2-view" id="t2-view-saved">
+          <div class="t2-saved-grid">
+            <div class="t2-panel">
+              <strong>🔖 الأسئلة الصعبة المحفوظة</strong>
+              <div id="t2-saved-questions"></div>
+            </div>
+            <div class="t2-panel">
+              <strong>🗒️ دفتر ملاحظاتي الشخصية</strong>
+              <textarea class="t2-textarea" id="t2-note-input" placeholder="اكتب ملاحظة سريعة لنفسك حول المقرر أو المحاضرة..."></textarea>
+              <button class="t2-btn primary" id="t2-add-note">إضافة ملاحظة</button>
+              <div id="t2-saved-notes" class="t2-saved-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- شريط التنقل السفلي للجوال (5 تبويبات) -->
+  <nav class="t2-mobile-nav" aria-label="تنقل الجوال">
+    <button class="is-active" data-t2-tab="portal"><span>📚</span><span>المقررات</span></button>
+    <button data-t2-tab="lecture"><span>📝</span><span>المحاضرة</span></button>
+    <button data-t2-tab="quiz"><span>⚡</span><span>الاختبار</span></button>
+    <button data-t2-tab="cards"><span>🗂️</span><span>البطاقات</span></button>
+    <button data-t2-tab="saved"><span>🔖</span><span>محفوظاتي</span></button>
+  </nav>
+
+  <!-- نافذة القاموس الفوري -->
+  <div class="t2-modal-bg" id="t2-term-modal" role="dialog" aria-modal="true" aria-labelledby="t2-term-title">
+    <div class="t2-modal">
+      <div class="t2-modal-head">
+        <strong id="t2-term-title"></strong>
+        <button class="t2-icon-btn" id="t2-term-close">إغلاق</button>
+      </div>
+      <p id="t2-term-desc" class="t2-muted" style="font-size:14.5px;"></p>
+    </div>
+  </div>
+
+  <!-- نافذة الإعدادات الموحدة (للطلاب — بدون زر المسودة السرية) -->
+  <div class="t2-modal-bg" id="t2-settings-modal" role="dialog" aria-modal="true" aria-labelledby="t2-settings-title">
+    <div class="t2-modal">
+      <div class="t2-modal-head">
+        <strong id="t2-settings-title">إعدادات القراءة والمنصة</strong>
+        <button class="t2-icon-btn" id="t2-settings-close">إغلاق</button>
+      </div>
+
+      <div class="t2-field">
+        <label>أوضاع الرؤية الثلاثة</label>
+        <div class="t2-seg" style="width:100%;">
+          <button data-t2-theme="dark" class="is-active" style="flex:1;">🌙 داكن</button>
+          <button data-t2-theme="light" style="flex:1;">☀️ نهاري</button>
+          <button data-t2-theme="warm" style="flex:1;">🕯️ دافئ</button>
+        </div>
+      </div>
+
+      <div class="t2-row-2">
+        <div class="t2-field">
+          <label>حجم الخط</label>
+          <div style="display:flex; gap:6px;">
+            <button class="t2-btn" id="t2-f-dec" style="flex:1;">A-</button>
+            <button class="t2-btn" id="t2-f-inc" style="flex:1;">A+</button>
+          </div>
+        </div>
+        <div class="t2-field">
+          <label>تباعد الأسطر</label>
+          <div class="t2-seg" style="width:100%;">
+            <button data-t2-lh="1.55" style="flex:1;">ضيق</button>
+            <button data-t2-lh="1.75" class="is-active" style="flex:1;">مريح</button>
+            <button data-t2-lh="2.0" style="flex:1;">واسع</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="t2-divider"></div>
+
+      <div class="t2-field">
+        <label>النسخ الاحتياطي المحلي (نقل التقدم بين الجوال واللابتوب)</label>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <button class="t2-btn" id="t2-export-backup" style="flex:1;">📋 نسخ كود تقدمي</button>
+          <a class="t2-btn amber" id="t2-wa-modal" href="#" target="_blank" rel="noopener" style="flex:1;">💬 تواصل واتساب</a>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <input id="t2-import-input" type="text" placeholder="الصق كود الاستعادة هنا..." />
+          <button class="t2-btn primary" id="t2-import-backup">استعادة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="t2-toast" id="t2-toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="services/backend.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
