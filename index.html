@@ -15,8 +15,11 @@
 <body>
   <div class="t2-accent-line" aria-hidden="true"></div>
 
+  <div class="t2-focus-bar">
+    <button class="t2-btn amber" id="t2-exit-focus">إنهاء وضع التركيز</button>
+  </div>
+
   <div class="t2-shell">
-    <!-- الشريط الجانبي للّابتوب -->
     <aside class="t2-sidebar" aria-label="الشريط الجانبي">
       <div class="t2-brand">
         <div class="t2-logo" id="t2-logo">T2</div>
@@ -28,26 +31,32 @@
       </div>
 
       <nav class="t2-nav" aria-label="التنقل الرئيسي">
-        <button class="t2-nav-btn is-active" data-t2-tab="portal"><span>📚 فهرس المقررات</span></button>
-        <button class="t2-nav-btn" data-t2-tab="lecture"><span>📝 ورقة المحاضرة</span></button>
-        <button class="t2-nav-btn" data-t2-tab="quiz"><span>⚡ الاختبار التفاعلي</span></button>
-        <button class="t2-nav-btn" data-t2-tab="cards"><span>🗂️ بطاقات المذاكرة</span></button>
+        <button class="t2-nav-btn is-active" data-t2-tab="portal">
+          <span><svg class="t2-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> فهرس المقررات</span>
+        </button>
+        <button class="t2-nav-btn" data-t2-tab="lecture">
+          <span><svg class="t2-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> ورقة المحاضرة</span>
+        </button>
+        <button class="t2-nav-btn" data-t2-tab="quiz">
+          <span><svg class="t2-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> الاختبار التفاعلي</span>
+        </button>
+        <button class="t2-nav-btn" data-t2-tab="cards" id="t2-nav-cards-side">
+          <span><svg class="t2-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="2" y="7" width="16" height="13" rx="2"/><path d="M6 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg> بطاقات المذاكرة</span>
+        </button>
         <button class="t2-nav-btn" data-t2-tab="saved">
-          <span>🔖 محفوظاتي</span>
+          <span><svg class="t2-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> محفوظاتي والأخطاء</span>
           <span class="t2-count-badge" id="t2-saved-count">0</span>
         </button>
       </nav>
 
       <div class="t2-side-footer">
-        <button class="t2-btn" id="t2-install-side" style="display:none;">📲 تثبيت التطبيق (PWA)</button>
-        <button class="t2-btn" id="t2-open-settings-side">⚙️ القراءة والإعدادات</button>
-        <a class="t2-btn primary" id="t2-wa-side" href="#" target="_blank" rel="noopener">💬 تواصل واتساب</a>
+        <button class="t2-btn" id="t2-install-side" style="display:none;">تثبيت التطبيق (PWA)</button>
+        <button class="t2-btn" id="t2-open-settings-side">القراءة والإعدادات</button>
+        <a class="t2-btn primary" id="t2-wa-side" href="#" target="_blank" rel="noopener">تواصل واتساب</a>
       </div>
     </aside>
 
-    <!-- المنطقة الرئيسية -->
     <div class="t2-main">
-      <!-- الشريط العلوي النظيف للجوال واللابتوب -->
       <header class="t2-topbar">
         <div class="t2-crumb-wrap">
           <div class="t2-crumb" id="t2-crumb">
@@ -58,22 +67,20 @@
         </div>
 
         <div class="t2-top-actions">
-          <button class="t2-icon-btn" id="t2-cycle-theme" title="تبديل وضع الرؤية">🌙 داكن</button>
-          <button class="t2-icon-btn" id="t2-open-settings-top" title="إعدادات القراءة والمنصة">⚙️ إعدادات</button>
+          <button class="t2-icon-btn" id="t2-focus-top" title="وضع التركيز" style="display:none;">تركيز</button>
+          <button class="t2-icon-btn" id="t2-cycle-theme" title="تبديل وضع الرؤية">داكن</button>
+          <button class="t2-icon-btn" id="t2-open-settings-top" title="إعدادات القراءة والمنصة">إعدادات</button>
         </div>
       </header>
 
-      <!-- شريط الإعلان السريع (يُدار من config.js) -->
       <div class="t2-ann-bar" id="t2-ann-bar" style="display:none;">
         <div class="t2-ann-body">
-          <span>📢</span>
           <span id="t2-ann-text"></span>
           <a id="t2-ann-link" class="t2-ann-link" href="#" target="_blank" rel="noopener" style="display:none;"></a>
         </div>
         <button class="t2-icon-btn" id="t2-ann-close" aria-label="إغلاق الإعلان">✕</button>
       </div>
 
-      <!-- إشعار التحديث الذكي -->
       <div class="t2-update-bar" id="t2-update-bar" style="display:none;">
         <span>يتوفر تحديث جديد للمنصة والمحاضرات.</span>
         <button class="t2-btn amber" id="t2-reload-btn">تحديث الآن</button>
@@ -82,22 +89,34 @@
       <main class="t2-content">
         <!-- 1. بوابة وفهرس المقررات -->
         <section class="t2-view is-active" id="t2-view-portal">
-          <!-- شريط التحفيز الخفيف (عدّاد الاستمرارية المحلي + الأسئلة المتقنة) -->
-          <div class="t2-streak-bar" id="t2-streak-bar">
-            <span class="t2-pill amber" id="t2-streak-pill">🔥 سلسلة المذاكرة: 1 يوم</span>
-            <span class="t2-pill violet" id="t2-mastered-pill">✅ أسئلة مُتقَنة: 0</span>
-          </div>
-
-          <div class="t2-resume" id="t2-resume-card" style="display:none;">
+          <div class="t2-hero">
             <div>
-              <div class="t2-resume-title" id="t2-resume-title">استكمل من حيث توقفت</div>
-              <div class="t2-resume-sub" id="t2-resume-sub">آخر نشاط محفوظ محلياً على جهازك</div>
+              <h1 class="t2-hero-title" id="t2-welcome-greeting">مرحباً بك يا باشمهندس</h1>
+              <div class="t2-hero-sub" id="t2-hero-sub">المستوى الأول — الترم الثاني • تقنية المعلومات</div>
             </div>
-            <button class="t2-btn primary" id="t2-resume-btn">متابعة الآن ←</button>
+            <div class="t2-hero-stats" id="t2-hero-stats">
+              <div class="t2-stat-chip"><span class="t2-muted">الإنجاز</span><strong id="t2-stat-progress">0%</strong></div>
+              <div class="t2-stat-chip amber" id="t2-streak-wrap"><span class="t2-muted">السلسلة</span><strong id="t2-streak-pill">0 يوم</strong></div>
+              <div class="t2-stat-chip" id="t2-mistakes-stat-wrap"><span class="t2-muted">الأخطاء</span><strong id="t2-stat-mistakes">0</strong></div>
+            </div>
           </div>
 
-          <div class="t2-portal-head">
-            <input class="t2-search" id="t2-search" type="search" placeholder="ابحث فوراً في المقررات أو المحاضرات أو المصطلحات بدون إنترنت..." />
+          <div class="t2-action-strip" id="t2-action-strip">
+            <div class="t2-resume" id="t2-resume-card" style="display:none;">
+              <div>
+                <div class="t2-resume-title" id="t2-resume-title">استكمل من حيث توقفت</div>
+                <div class="t2-resume-sub" id="t2-resume-sub">آخر نشاط محفوظ محلياً على جهازك</div>
+              </div>
+              <button class="t2-btn primary" id="t2-resume-btn">متابعة الآن ←</button>
+            </div>
+            <button class="t2-quick-btn" id="t2-quick-15-btn">
+              <svg class="t2-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>عندي 15 دقيقة</span>
+            </button>
+          </div>
+
+          <div class="t2-search-wrap" id="t2-search-wrap">
+            <input class="t2-search" id="t2-search" type="search" aria-label="البحث في المقررات والمحاضرات" placeholder="ابحث في المقررات، المحاضرات، المصطلحات أو الأسئلة..." />
           </div>
 
           <div class="t2-search-results" id="t2-search-results" style="display:none;"></div>
@@ -105,6 +124,11 @@
             <div class="t2-skel"></div>
             <div class="t2-skel"></div>
             <div class="t2-skel"></div>
+          </div>
+
+          <div class="t2-local-hint">
+            <span>تقدمك محفوظ محلياً على هذا الجهاز؛ لنقله إلى جهاز آخر استخدم «النسخ الاحتياطي» في الإعدادات.</span>
+            <button class="t2-icon-btn" id="t2-open-backup-hint">النسخ الاحتياطي</button>
           </div>
         </section>
 
@@ -121,28 +145,51 @@
             <button class="t2-filter-btn" data-t2-filter="example">⚡ الأمثلة</button>
             <button class="t2-filter-btn" data-t2-filter="doctor">من كلام الدكتور</button>
             <button class="t2-filter-btn" data-t2-filter="excluded">✕ المحذوف</button>
+            <button class="t2-filter-btn" id="t2-lec-summary-btn">ملخص سريع</button>
           </div>
 
           <div class="t2-sheet">
+            <div class="t2-pill amber" id="t2-lec-demo-badge" style="display:none; margin-bottom:10px;">
+              بيانات تجريبية للمعاينة فقط — ليست محاضرة دراسية معتمدة بعد
+            </div>
             <div class="t2-sheet-head">
               <div>
                 <h1 class="t2-sheet-title" id="t2-lec-title">—</h1>
                 <div class="t2-muted" id="t2-lec-meta">—</div>
               </div>
               <div class="t2-head-actions">
-                <button class="t2-icon-btn" id="t2-start-quiz-from-lec">⚡ اختبر نفسك</button>
-                <button class="t2-icon-btn" id="t2-share-lec">🔗 نسخ الرابط</button>
-                <button class="t2-icon-btn" id="t2-rep-lec">🚩 بلّغ عن خطأ</button>
+                <button class="t2-icon-btn" id="t2-mark-reviewed">تمت المراجعة</button>
+                <button class="t2-icon-btn" id="t2-start-quiz-from-lec">اختبر نفسك</button>
+                <button class="t2-icon-btn" id="t2-focus-lec">وضع التركيز</button>
+                <button class="t2-icon-btn" id="t2-share-lec">نسخ الرابط</button>
+                <button class="t2-icon-btn" id="t2-rep-lec">بلّغ عن خطأ</button>
               </div>
             </div>
+            <div class="t2-toc" id="t2-lec-toc" style="display:none;"></div>
             <div id="t2-lec-blocks"></div>
           </div>
         </section>
 
-        <!-- 3. الاختبار التفاعلي (سؤال واحد في كل شاشة + حفظ تلقائي وخيار المتابعة/البداية) -->
+        <!-- 3. الاختبار التفاعلي -->
         <section class="t2-view" id="t2-view-quiz">
           <div class="t2-quiz-box">
-            <!-- شريط الاختيار عند وجود محاولة محفوظة: متابعة من حيث توقف أو البدء من البداية -->
+            <div class="t2-quiz-controls" id="t2-quiz-controls">
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <button class="t2-icon-btn" id="t2-q-course-exam">اختبار شامل للمقرر</button>
+                <button class="t2-icon-btn" id="t2-q-mistakes-exam">اختبار الأخطاء فقط</button>
+                <select id="t2-q-limit" class="t2-icon-btn" aria-label="عدد الأسئلة">
+                  <option value="0">كل الأسئلة</option>
+                  <option value="5">5 أسئلة</option>
+                  <option value="10">10 أسئلة</option>
+                </select>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <button class="t2-icon-btn" id="t2-q-timer-toggle">مؤقت: إيقاف</button>
+                <span class="t2-pill amber" id="t2-q-timer-pill" style="display:none;">00:00</span>
+                <button class="t2-icon-btn" id="t2-focus-quiz">وضع التركيز</button>
+              </div>
+            </div>
+
             <div class="t2-quiz-resume" id="t2-quiz-resume-bar" style="display:none;">
               <span id="t2-quiz-resume-text">لديك محاولة محفوظة في هذا الاختبار.</span>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -155,13 +202,14 @@
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span class="t2-pill violet" id="t2-q-num">سؤال 1 من 1</span>
                 <span class="t2-pill amber" id="t2-q-score">النتيجة: 0</span>
+                <span class="t2-pill" id="t2-q-mode-pill" style="display:none;"></span>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="t2-icon-btn" id="t2-q-reset-btn" title="إعادة الاختبار من السؤال الأول">🔄 من البداية</button>
-                <button class="t2-icon-btn" id="t2-q-shuffle" title="خلط الأسئلة والخيارات">🔀 عشوائي</button>
-                <button class="t2-icon-btn" id="t2-q-bookmark">🔖 حفظ الصعب</button>
-                <button class="t2-icon-btn" id="t2-share-q">🔗 رابط السؤال</button>
-                <button class="t2-icon-btn" id="t2-rep-q">🚩 بلّغ عن خطأ</button>
+                <button class="t2-icon-btn" id="t2-q-reset-btn" title="إعادة الاختبار من السؤال الأول">من البداية</button>
+                <button class="t2-icon-btn" id="t2-q-shuffle" title="خلط الأسئلة والخيارات">عشوائي</button>
+                <button class="t2-icon-btn" id="t2-q-bookmark">حفظ الصعب</button>
+                <button class="t2-icon-btn" id="t2-share-q">رابط السؤال</button>
+                <button class="t2-icon-btn" id="t2-rep-q">بلّغ عن خطأ</button>
               </div>
             </div>
 
@@ -200,18 +248,38 @@
           <div class="t2-kbd-hint">اختصار اللابتوب: اضغط المسافة (Space) لقلب البطاقة</div>
         </section>
 
-        <!-- 5. محفوظاتي وملاحظاتي -->
+        <!-- 5. محفوظاتي ودفتر الأخطاء والملاحظات -->
         <section class="t2-view" id="t2-view-saved">
           <div class="t2-saved-grid">
-            <div class="t2-panel">
-              <strong>🔖 الأسئلة الصعبة المحفوظة</strong>
-              <div id="t2-saved-questions"></div>
+            <div class="t2-panel" id="t2-mistakes-panel">
+              <div class="t2-panel-head">
+                <strong>دفتر الأخطاء</strong>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <select id="t2-mistakes-filter" class="t2-icon-btn" aria-label="فرز الأخطاء حسب المقرر">
+                    <option value="all">كل المقررات</option>
+                  </select>
+                  <button class="t2-btn amber" id="t2-retry-mistakes-btn">اختبر أخطائي</button>
+                </div>
+              </div>
+              <div id="t2-mistakes-list" class="t2-saved-list"></div>
             </div>
+
             <div class="t2-panel">
-              <strong>🗒️ دفتر ملاحظاتي الشخصية</strong>
+              <strong>الأسئلة والفقرات المحفوظة</strong>
+              <div id="t2-saved-questions" class="t2-saved-list"></div>
+              <div class="t2-divider"></div>
+              <strong style="font-size:13px;">الفقرات المحفوظة من المحاضرات</strong>
+              <div id="t2-saved-blocks" class="t2-saved-list"></div>
+            </div>
+
+            <div class="t2-panel">
+              <strong>دفتر ملاحظاتي الشخصية</strong>
               <textarea class="t2-textarea" id="t2-note-input" placeholder="اكتب ملاحظة سريعة لنفسك حول المقرر أو المحاضرة..."></textarea>
               <button class="t2-btn primary" id="t2-add-note">إضافة ملاحظة</button>
               <div id="t2-saved-notes" class="t2-saved-list"></div>
+              <div class="t2-divider"></div>
+              <strong style="font-size:13px;">سجل آخر المحاولات</strong>
+              <div id="t2-quiz-history" class="t2-saved-list"></div>
             </div>
           </div>
         </section>
@@ -219,14 +287,55 @@
     </div>
   </div>
 
-  <!-- شريط التنقل السفلي للجوال (5 تبويبات) -->
   <nav class="t2-mobile-nav" aria-label="تنقل الجوال">
-    <button class="is-active" data-t2-tab="portal"><span>📚</span><span>المقررات</span></button>
-    <button data-t2-tab="lecture"><span>📝</span><span>المحاضرة</span></button>
-    <button data-t2-tab="quiz"><span>⚡</span><span>الاختبار</span></button>
-    <button data-t2-tab="cards"><span>🗂️</span><span>البطاقات</span></button>
-    <button data-t2-tab="saved"><span>🔖</span><span>محفوظاتي</span></button>
+    <button class="is-active" data-t2-tab="portal">
+      <svg class="t2-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>المقررات</span>
+    </button>
+    <button data-t2-tab="lecture">
+      <svg class="t2-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>المحاضرة</span>
+    </button>
+    <button data-t2-tab="quiz">
+      <svg class="t2-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>الاختبار</span>
+    </button>
+    <button data-t2-tab="cards" id="t2-nav-cards-mob">
+      <svg class="t2-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="2" y="7" width="16" height="13" rx="2"/><path d="M6 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>
+      <span>البطاقات</span>
+    </button>
+    <button data-t2-tab="saved">
+      <svg class="t2-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>محفوظاتي</span>
+    </button>
   </nav>
+
+  <!-- بطاقة الترحيب الإلزامية لأول زيارة (مرة واحدة — بدون زر تخطي) -->
+  <div class="t2-modal-bg" id="t2-welcome-modal" role="dialog" aria-modal="true" aria-labelledby="t2-welcome-title">
+    <div class="t2-modal">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="t2-logo">T2</div>
+        <div>
+          <h2 id="t2-welcome-title" style="font-size:18px; font-weight:700;">مرحباً بك يا باشمهندس</h2>
+          <p class="t2-muted">منصة T2 الأكاديمية — تقنية المعلومات (جامعة الجيل الجديد)</p>
+        </div>
+      </div>
+      <p style="font-size:13.5px; color:var(--t2-text-muted);">
+        أدخل اسمك مرة واحدة لتخصيص تجربتك داخل المنصة (يُحفظ على جهازك ويمكنك تعديله لاحقاً من الإعدادات).
+      </p>
+      <form id="t2-welcome-form" style="display:flex; flex-direction:column; gap:11px;">
+        <div class="t2-field">
+          <label for="t2-welcome-name">اسمك الكريم (مطلوب)</label>
+          <input id="t2-welcome-name" type="text" required minlength="2" maxlength="40" autocomplete="name" placeholder="مثال: أحمد محمد" />
+        </div>
+        <div class="t2-field">
+          <label for="t2-welcome-term">المستوى والترم</label>
+          <select id="t2-welcome-term"></select>
+        </div>
+        <button class="t2-btn primary" type="submit" style="width:100%; padding:11px;">ابدأ المذاكرة الآن</button>
+      </form>
+    </div>
+  </div>
 
   <!-- نافذة القاموس الفوري -->
   <div class="t2-modal-bg" id="t2-term-modal" role="dialog" aria-modal="true" aria-labelledby="t2-term-title">
@@ -239,7 +348,34 @@
     </div>
   </div>
 
-  <!-- نافذة الإعدادات الموحدة (للطلاب — بدون زر المسودة السرية) -->
+  <!-- نافذة البلاغ عن خطأ المدمجة -->
+  <div class="t2-modal-bg" id="t2-report-modal" role="dialog" aria-modal="true" aria-labelledby="t2-report-title">
+    <div class="t2-modal">
+      <div class="t2-modal-head">
+        <strong id="t2-report-title">الإبلاغ عن خطأ في المحتوى</strong>
+        <button class="t2-icon-btn" id="t2-report-close">إغلاق</button>
+      </div>
+      <div class="t2-pill violet" id="t2-report-context"></div>
+      <div class="t2-field">
+        <label for="t2-report-note">صف الخطأ باختصار</label>
+        <textarea class="t2-textarea" id="t2-report-note" placeholder="مثال: الإجابة الصحيحة في السؤال هي الخيار الثاني..."></textarea>
+      </div>
+      <button class="t2-btn primary" id="t2-report-send">إرسال البلاغ عبر واتساب</button>
+    </div>
+  </div>
+
+  <!-- نافذة جلسة المذاكرة السريعة -->
+  <div class="t2-modal-bg" id="t2-quick-modal" role="dialog" aria-modal="true" aria-labelledby="t2-quick-title">
+    <div class="t2-modal">
+      <div class="t2-modal-head">
+        <strong id="t2-quick-title">جلسة مذاكرة سريعة (15 دقيقة)</strong>
+        <button class="t2-icon-btn" id="t2-quick-close">إغلاق</button>
+      </div>
+      <div id="t2-quick-body"></div>
+    </div>
+  </div>
+
+  <!-- نافذة الإعدادات الموحدة -->
   <div class="t2-modal-bg" id="t2-settings-modal" role="dialog" aria-modal="true" aria-labelledby="t2-settings-title">
     <div class="t2-modal">
       <div class="t2-modal-head">
@@ -248,11 +384,21 @@
       </div>
 
       <div class="t2-field">
+        <label for="t2-edit-name">اسم الطالب</label>
+        <div style="display:flex; gap:6px;">
+          <input id="t2-edit-name" type="text" maxlength="40" placeholder="اكتب اسمك..." />
+          <button class="t2-btn primary" id="t2-save-name">حفظ</button>
+        </div>
+      </div>
+
+      <div class="t2-divider"></div>
+
+      <div class="t2-field">
         <label>أوضاع الرؤية الثلاثة</label>
         <div class="t2-seg" style="width:100%;">
-          <button data-t2-theme="dark" class="is-active" style="flex:1;">🌙 داكن</button>
-          <button data-t2-theme="light" style="flex:1;">☀️ نهاري</button>
-          <button data-t2-theme="warm" style="flex:1;">🕯️ دافئ</button>
+          <button data-t2-theme="dark" class="is-active" style="flex:1;">داكن</button>
+          <button data-t2-theme="light" style="flex:1;">نهاري</button>
+          <button data-t2-theme="warm" style="flex:1;">دافئ</button>
         </div>
       </div>
 
@@ -274,18 +420,30 @@
         </div>
       </div>
 
+      <div class="t2-toggle-row" id="t2-data-saver-row">
+        <div>
+          <div>وضع البيانات المحدودة</div>
+          <div class="t2-muted">يوقف التحميل الاستباقي والحركات غير الضرورية</div>
+        </div>
+        <input type="checkbox" id="t2-data-saver-toggle" aria-label="تفعيل وضع البيانات المحدودة" />
+      </div>
+
       <div class="t2-divider"></div>
 
       <div class="t2-field">
         <label>النسخ الاحتياطي المحلي (نقل التقدم بين الجوال واللابتوب)</label>
+        <p class="t2-muted" style="margin-bottom:8px;">
+          لمستخدمي آيفون (Safari): يُفضّل إضافة المنصة للشاشة الرئيسية أو حفظ كود التقدم لضمان بقاء بياناتك بعد 7 أيام من عدم الاستخدام.
+        </p>
         <div style="display:flex; gap:6px; margin-bottom:8px;">
-          <button class="t2-btn" id="t2-export-backup" style="flex:1;">📋 نسخ كود تقدمي</button>
-          <a class="t2-btn amber" id="t2-wa-modal" href="#" target="_blank" rel="noopener" style="flex:1;">💬 تواصل واتساب</a>
+          <button class="t2-btn" id="t2-export-backup" style="flex:1;">نسخ كود تقدمي</button>
+          <a class="t2-btn amber" id="t2-wa-modal" href="#" target="_blank" rel="noopener" style="flex:1;">تواصل واتساب</a>
         </div>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
           <input id="t2-import-input" type="text" placeholder="الصق كود الاستعادة هنا..." />
           <button class="t2-btn primary" id="t2-import-backup">استعادة</button>
         </div>
+        <button class="t2-btn" id="t2-clear-offline-btn" style="width:100%;">تحديث ملفات الأوفلاين (مسح كاش المحاضرات فقط)</button>
       </div>
     </div>
   </div>
@@ -294,6 +452,8 @@
 
   <script src="config.js"></script>
   <script src="services/backend.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/quiz.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,4 +1,6 @@
 {
+  "schemaVersion": "1.1",
+  "updatedAt": "2026-12-22",
   "major": "تقنية المعلومات",
   "university": "جامعة الجيل الجديد",
   "termId": "y1-s2",
@@ -7,13 +9,19 @@
     {
       "id": "y1s2-cpp",
       "title": "البرمجة ++C",
+      "subjectType": "programming",
+      "icon": "code",
       "status": "published",
+      "isDemo": true,
+      "updatedAt": "2026-12-22",
+      "sizeKb": 4,
       "driveResources": [
         { "label": "مجلد المراجع (Drive)", "url": "https://drive.google.com" }
       ],
       "lectures": [
         {
           "id": "y1s2-cpp-l01",
+          "unit": "الوحدة الأولى: الدوال والذاكرة",
           "shortTitle": "محاضرة 1: الدوال والمؤشرات",
           "title": "المحاضرة 1: الدوال والتمرير بالمرجع والمؤشرات",
           "file": "data/y1-s2/sample-lecture.json"
@@ -23,13 +31,19 @@
     {
       "id": "y1s2-logic",
       "title": "المنطق الرقمي",
+      "subjectType": "logic",
+      "icon": "cpu",
       "status": "published",
+      "isDemo": true,
+      "updatedAt": "2026-12-22",
+      "sizeKb": 4,
       "driveResources": [
         { "label": "شرائح المادة (Drive)", "url": "https://drive.google.com" }
       ],
       "lectures": [
         {
           "id": "y1s2-logic-l01",
+          "unit": "الوحدة الأولى: الأساسيات",
           "shortTitle": "محاضرة 1: البوابات المنطقية",
           "title": "المحاضرة 1: البوابات المنطقية وجداول الحقيقة",
           "file": "data/y1-s2/logic-l01.json"
@@ -39,13 +53,19 @@
     {
       "id": "y1s2-culture",
       "title": "الثقافة الإسلامية",
+      "subjectType": "humanities",
+      "icon": "book",
       "status": "published",
+      "isDemo": true,
+      "updatedAt": "2026-12-22",
+      "sizeKb": 3,
       "driveResources": [
         { "label": "مجلد الثقافة (Drive)", "url": "https://drive.google.com" }
       ],
       "lectures": [
         {
           "id": "y1s2-culture-l01",
+          "unit": "الوحدة الأولى: المدخل",
           "shortTitle": "محاضرة 1: المدخل للثقافة",
           "title": "المحاضرة 1: مفهوم الثقافة الإسلامية والحضارة",
           "file": "data/y1-s2/culture-l01.json"
@@ -55,7 +75,12 @@
     {
       "id": "y1s2-stat",
       "title": "الإحصاء والاحتمالات (قريباً)",
+      "subjectType": "statistics",
+      "icon": "bar",
       "status": "draft",
+      "isDemo": true,
+      "updatedAt": "2026-12-22",
+      "sizeKb": 0,
       "driveResources": [],
       "lectures": []
     }
